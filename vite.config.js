@@ -8,6 +8,7 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 index:         resolve(__dirname, "index.html"),
+                achievements:  resolve(__dirname, "achievements.html"),
                 login:         resolve(__dirname, "login.html"),
                 main:          resolve(__dirname, "main.html"),
                 profile:       resolve(__dirname, "profile.html"),
