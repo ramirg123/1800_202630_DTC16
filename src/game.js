@@ -195,7 +195,9 @@ function drawRoom() {
 
 // ---------- Movement ----------
 
-const DEAD_ZONE = 50; // how far (in pixels) you can drag before the sprite starts moving
+const DEAD_ZONE = 15; // how far (in pixels) you can drag before the sprite starts moving
+const MAX_RADIUS = 40; // how far anchor will trail behind your finger
+
 let touchStartX = 0;
 let touchStartY = 0;
 
@@ -213,8 +215,19 @@ gameArea.canvas.addEventListener('touchstart', function (e) {
 }, { passive: false });
 
 gameArea.canvas.addEventListener('touchmove', function (e) {
+    e.preventDefault();
     let dx = e.touches[0].clientX - touchStartX;
     let dy = e.touches[0].clientY - touchStartY;
+
+    let distance = Math.sqrt(dx * dx + dy * dy);
+    if (distance > MAX_RADIUS) {
+        // pull the anchor along so it stays MAX_RADIUS behind the finger
+        touchStartX = e.touches[0].clientX - dx / distance * MAX_RADIUS;
+        touchStartY = e.touches[0].clientY - dy / distance * MAX_RADIUS;
+        dx = dx / distance * MAX_RADIUS;
+        dy = dy / distance * MAX_RADIUS;
+    }
+
     setTouchKeys(dx, dy);
 }, { passive: false });
 
@@ -281,7 +294,8 @@ function updateGameArea() {
 
     sprite.update();
 
-    document.getElementById("timer").setHTML(formatTime(Date.now() - runStartedAt))
+    // document.getElementById("timer").setHTML(formatTime(Date.now() - runStartedAt)) // setHTML does not work on mobile browsers
+    document.getElementById("timer").textContent = formatTime(Date.now() - runStartedAt); // this will work on all browsers
 
     let door = underDoor(sprite);
     let page = level.doors[door];

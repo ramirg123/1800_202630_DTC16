@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Game</title>
+    <style>
+        #board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            max-width: 360px;
+            margin: 0 auto;
+            margin-bottom: 16px;
+        }
+
+        .word {
+            padding: 14px 4px;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .word.selected {
+            background: var(--blob-3);
+            color: white;
+        }
+
+        .solved-row {
+            max-width: 360px;
+            margin: 0 auto 6px;
+            padding: 10px;
+            border-radius: 6px;
+            background: var(--blob-4);
+            text-align: center;
+            color: white;
+        }
+
+        body {
+            overflow: auto;
+            color: white;
+            text-align: center;
+            padding: 20px 16px;
+            font-family: sans-serif;
+        }
+
+        #deselect,
+        #submit {
+            margin: 10px 4px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+
+        #deselect:hover,
+        #submit:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 16px;
+        }
+
+        #solved {
+            margin-bottom: 6px;
+        }
+
+        #message {
+            min-height: 1.2em;
+        }
+    </style>
+  <script type="module" crossorigin src="/assets/groupgame-q1RnHR2r.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/authentication-BmUL9ZTw.js">
+  <link rel="modulepreload" crossorigin href="/assets/puzzleTimer-DaqOA0qR.js">
+  <link rel="stylesheet" crossorigin href="/assets/background-BmCjgajr.css">
+  <link rel="stylesheet" crossorigin href="/assets/exitButton-DrkJcFcx.css">
+</head>
+
+<body>
+    <div class="puzzle-top-bar">
+    <a href="level-select.html" class="exit-btn" aria-label="Exit to level select">
+        <span class="arrow">←</span> Exit
+    </a>
+</div>
+    <h1>Four by Four</h1>
+    <p>Find four groups of four!</p>
+
+    <span id="puzzleTimer" class="timer">0:00</span>
+
+    <div id="solved"></div>
+    <div id="board"></div>
+
+    <p id="mistakes"></p>
+    <p id="message"></p>
+
+    <button id="deselect">Deselect All</button>
+    <button id="submit">Submit</button>
+
+    <div class="bg" aria-hidden="true">
+        <div class="blob one"></div>
+        <div class="blob two"></div>
+        <div class="blob three"></div>
+        <div class="blob four"></div>
+    </div>
+
+</body>
+
+</html>

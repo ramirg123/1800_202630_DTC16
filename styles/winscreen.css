@@ -46,7 +46,7 @@ body {
   position: absolute;
   width: 26px;
   height: 26px;
-  background: url("../images/star.png") center / contain no-repeat;
+  background: url("/images/star.png") center / contain no-repeat;
   animation: sparkle 1.8s ease-in-out infinite;
 }
 

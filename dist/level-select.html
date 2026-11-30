@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Select Level</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+  <!-- Main menu navbar -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <!-- Player's character as the profile icon -->
+  <script src="src/characters.js"></script>
+  <style>
+    :root {
+      --base: #0c000b;
+      --blob-1: #200216;
+      --blob-2: #2a0e3a;
+      --blob-3: #64339c;
+      --blob-4: #3b2769;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #fff;
+      background: var(--base);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ---------- Animated blob background ---------- */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: var(--base);
+    }
+
+    .blob {
+      position: absolute;
+      width: 55vmax;
+      height: 55vmax;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.75;
+      will-change: transform;
+    }
+
+    .blob.one {
+      background: var(--blob-1);
+      top: -15%;
+      left: -10%;
+      animation: drift-a 22s ease-in-out infinite alternate;
+    }
+
+    .blob.two {
+      background: var(--blob-2);
+      top: 10%;
+      right: -20%;
+      animation: drift-b 28s ease-in-out infinite alternate;
+    }
+
+    .blob.three {
+      background: var(--blob-3);
+      bottom: -25%;
+      left: 10%;
+      animation: drift-c 25s ease-in-out infinite alternate;
+    }
+
+    .blob.four {
+      background: var(--blob-4);
+      bottom: -10%;
+      right: 5%;
+      width: 35vmax;
+      height: 35vmax;
+      opacity: 0.55;
+      animation: drift-a 31s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift-a { to { transform: translate(18vw, 14vh) scale(1.15); } }
+    @keyframes drift-b { to { transform: translate(-20vw, 18vh) scale(0.9); } }
+    @keyframes drift-c { to { transform: translate(16vw, -16vh) scale(1.2); } }
+
+    /* Fine grain to stop the gradients from banding */
+    .bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blob { animation: none; }
+    }
+
+    /* ---------- Page content ---------- */
+
+    /* Top bar: back button on the left */
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+    }
+
+    /* Back button: same theme as PLAY / ACHIEVEMENTS / SHOP */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      color: #fff;
+      text-decoration: none;
+      font-family: Andale Mono, monospace;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      background:
+        linear-gradient(rebeccapurple, rebeccapurple) padding-box,
+        linear-gradient(135deg, #e9d5ff, #a855f7, #f0abfc) border-box;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.45);
+      text-shadow: 0 0 6px rgba(240, 171, 252, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .back-btn:hover {
+      /* hover: slightly lighter, no glow (same as the level tiles) */
+      background:
+        linear-gradient(#7d44bd, #7d44bd) padding-box,
+        linear-gradient(135deg, #e9d5ff, #a855f7, #f0abfc) border-box;
+      box-shadow: none;
+    }
+    /* Navbar is exactly as wide as the row of level tiles (3 tiles + 2 gaps) */
+    #topNav {
+      width: calc(3 * 110px + 2 * 20px);
+      max-width: calc(100% - 24px);
+    }
+
+    /* TopNav.css styles every link in the bar as a small icon: undo that for Back */
+    #topNav .back-btn {
+      width: auto;
+      height: auto;
+      padding: 4px 14px;
+      border: 2px solid transparent;
+      background:
+        linear-gradient(rebeccapurple, rebeccapurple) padding-box,
+        linear-gradient(135deg, #e9d5ff, #a855f7, #f0abfc) border-box;
+    }
+    .back-btn .arrow { transition: transform 0.2s ease; }
+    .back-btn:hover .arrow { transform: translateX(-3px); }
+
+
+
+    h1 {
+      font-family: "Audiowide", system-ui, sans-serif;
+      font-size: clamp(32px, 6vw, 56px);
+      margin: 32px 0 40px;
+      text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+      letter-spacing: 2px;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 110px);
+      gap: 20px;
+    }
+
+    .level-btn {
+      height: 110px;
+      border: none;
+      border-radius: 20px;
+      background: #6a35a3;
+      color: #fff;
+      font-family: "Audiowide", system-ui, sans-serif;
+      font-size: 40px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #3b1a5e;
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+    .level-btn:hover { background: #7d44bd; }
+    .level-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #3b1a5e; }
+    .level-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    .level-btn.locked {
+      position: relative;
+      background: #3a1d55;
+      color: rgba(255, 255, 255, 0.35);   /* faded level number */
+      cursor: not-allowed;
+      box-shadow: 0 6px 0 #24103a;
+    }
+    .level-btn.locked:hover { background: #3a1d55; }
+    .level-btn.locked:active { transform: none; }
+
+    /* Plain white lock in the top-right corner of locked tiles */
+    .lock-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+    }
+
+    @media (max-width: 420px) {
+      .level-grid { grid-template-columns: repeat(3, 84px); gap: 14px; }
+      #topNav { width: calc(3 * 84px + 2 * 14px); }
+      .level-btn { height: 84px; font-size: 30px; }
+      .lock-icon { top: 7px; right: 7px; width: 17px; height: 17px; }
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/levelSelect-DJmGVo92.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-BoS4qg8u.js">
+  <link rel="modulepreload" crossorigin href="/assets/authentication-BmUL9ZTw.js">
+  <link rel="modulepreload" crossorigin href="/assets/profileIcon-D1LdPqUM.js">
+  <link rel="modulepreload" crossorigin href="/assets/levels-WPo02bEX.js">
+  <link rel="stylesheet" crossorigin href="/assets/TopNav-D_4fjvw-.css">
+</head>
+<body>
+  <!-- Animated background layer (sits behind everything) -->
+  <div class="bg" aria-hidden="true">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+    <div class="blob four"></div>
+  </div>
+
+  <!-- Main menu navbar -->
+  <nav id="topNav">
+    <a href="index.html" class="back-btn"><span class="arrow">←</span> Back</a>
+
+    <button type="button" class="navItem" id="profileNav" aria-label="Profile">
+      <i class="bi bi-person-circle"></i>
+    </button>
+  </nav>
+
+  <h1>Select Level</h1>
+
+  <div class="level-grid" id="level-grid"></div>
+
+</body>
+</html>
