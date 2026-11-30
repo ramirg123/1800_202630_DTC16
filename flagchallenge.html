@@ -5,15 +5,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Flag Challenge</title>
+    <link rel="stylesheet" href="styles/background.css" />
     <style>
+        /* page layout with centred column, white text on purple background and can scroll on small screens */
         body {
             font-family: sans-serif;
             max-width: 600px;
             margin: 20px auto;
             padding: 0 10px;
+            text-align: center;
+            color: white;
+            overflow: auto;
         }
 
-        /* border so white edges of flags still show up on white page */
+        /* thin border so flag edges show up on dark background */
         #flag {
             display: block;
             width: 100%;
@@ -22,6 +27,7 @@
             border: 1px solid #ccc;
         }
 
+        /* full width buttons so it is easy to tap on mobile */
         button {
             display: block;
             width: 100%;
@@ -35,6 +41,15 @@
         button[hidden] {
             display: none;
         }
+
+        /* background.css removes margins so this is to add space back */
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin: 10px 0;
+        }
     </style>
 </head>
 
@@ -43,16 +58,28 @@
     <p id="info"></p>
     <p>Which country does this flag belong to?</p>
     <img id="flag" alt="Flag to guess" />
+    <!-- the 4 answer options get added here by nextRound() -->
     <div id="choices"></div>
     <p id="message"></p>
     <button id="next" hidden>Next</button>
 
+    <!-- animated purple background comes from styles/background.css -->
+    <div class="bg" aria-hidden="true">
+        <div class="blob one"></div>
+        <div class="blob two"></div>
+        <div class="blob three"></div>
+        <div class="blob four"></div>
+    </div>
+
     <script type="module">
+        // Firebase db is our team's database, onAuthReady checks if the user has logged in
         import { db } from "./src/firebaseConfig.js";
         import { collection, getDocs } from "firebase/firestore";
         import { onAuthReady } from "./src/authentication.js";
+
         const ROUNDS = 5;
 
+        // this fills { name, code } objects when the flags load from Firestore
         let COUNTRIES = [];
 
         let round = 0;
@@ -65,6 +92,7 @@
         const message = document.getElementById("message");
         const nextBtn = document.getElementById("next");
 
+        // Reads every document in the flags collection we have and turns it into { name, code }
         async function loadFlags() {
             info.textContent = "Loading flags…";
             try {
@@ -81,6 +109,7 @@
             }
         }
 
+        // Pick a random country from the list
         function randomCountry() {
             return COUNTRIES[Math.floor(Math.random() * COUNTRIES.length)];
         }
@@ -96,7 +125,7 @@
             message.textContent = "";
             info.textContent = `Flag ${round} of ${ROUNDS}. Score: ${score}`;
 
-            // Pick random country to show its flag
+            // Pick a random country and load its flag from flagcdn.com using its 2 letter country code
             answer = randomCountry();
             flag.src = `https://flagcdn.com/w320/${answer.code}.png`;
 
@@ -151,6 +180,7 @@
         }
 
         nextBtn.onclick = nextRound;
+        // only allows the game to be started if the user has logged in, if not send them to the sign up/log in page
         onAuthReady(function (user) {
             if (!user) {
                 window.location.href = "login.html";
