@@ -1,6 +1,6 @@
 import { LEVELS } from "./levels.js";
 import { db } from "./firebaseConfig.js";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs, doc, deleteDoc } from "firebase/firestore";
 import { onAuthReady } from "./authentication.js";
 
 const list = document.getElementById("times-list");
@@ -42,6 +42,28 @@ onAuthReady(async function (user) {
 
         row.appendChild(name);
         row.appendChild(time);
+        if (record) {
+            const clearBtn = document.createElement("button");
+            clearBtn.className = "reset-btn";
+            clearBtn.textContent = "Clear";
+            clearBtn.onclick = function () {
+                clearLevel(user.uid, num, row, time, clearBtn);
+            };
+            row.appendChild(clearBtn);
+        }
+
         list.appendChild(row);
     }
 });
+
+// Delete this player's best time for one level
+async function clearLevel(uid, num, row, time, clearBtn) {
+    if (!confirm("Clear your best time for Level " + num + "?")) return;
+
+    await deleteDoc(doc(db, "users", uid, "levels", String(num)));
+
+    // Show the level as unfinished again
+    time.textContent = "—";
+    row.classList.add("unplayed");
+    clearBtn.remove();
+}

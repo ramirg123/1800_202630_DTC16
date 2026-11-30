@@ -5,7 +5,7 @@
   <title>My BCIT Project</title>
   <meta name="comp1800 template" content="My 1800 App" />
 
-  <!-- Required meta tags -->
+
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="styles/style.css" />
@@ -20,7 +20,7 @@
   <script src="src/characters.js"></script>
   <script type="module" src="src/profileIcon.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <!-- style -->
+
   <style>
     /* Navbar width: same as on the level select page */
     #topNav {
@@ -76,6 +76,7 @@
 
     #image {
       text-align: center;
+      width: 100%;
     }
 
     #image img {
@@ -87,21 +88,37 @@
     body {
       overflow: hidden;
     }
+
+    body {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    #menu {
+      flex: 1;
+      display: grid;
+      grid-template-rows: 1fr auto 1fr;
+      justify-items: center;
+      padding-bottom: 60px;
+    }
+
+    #menu #image {
+      align-self: end;
+      margin-bottom: clamp(24px, 5vh, 56px);
+    }
   </style>
 </head>
 
 <body>
-  <!-- Elika's Section Start-->
   <div class="bg" aria-hidden="true">
     <div class="blob one"></div>
     <div class="blob two"></div>
     <div class="blob three"></div>
     <div class="blob four"></div>
   </div>
-  <!-- Elika's Section End -->
 
-  <!-- Jon's Section Start-->
-  <!-- Jon's Section Start-->
   <nav id="topNav">
     <button type="button" class="navItem" id="profileNav" aria-label="Profile">
       <i class="bi bi-person-circle"></i>
@@ -109,27 +126,22 @@
 
     <a href="login.html" class="nav-login-btn" id="loginNav">Login</a>
   </nav>
-  <!-- Jon's Section End -->
-  <!-- Jon's Section End -->
 
-  <!-- Michael's Section Start-->
-  <div id="image">
-    <img src="QUIZZL-TITLE.png" alt="Quizzl" style="margin: auto" />
-    <a href="https://www.textstudio.com/" style="display: none">Font generator</a>
-  </div>
-  <!-- Michael's Section End -->
+  <main id="menu">
 
-  <!-- Ramir's Section Start-->
-  <div id="callToAction">
-    <a href="level-select.html" class="mainButtons" id="play">PLAY</a>
-    <a href="achievements.html" class="mainButtons">ACHIEVEMENTS</a>
-    <a href="#" class="mainButtons">SHOP</a>
-  </div>
+    <div id="image">
+      <img src="QUIZZL-TITLE.png" alt="Quizzl" style="margin: auto" />
+      <a href="https://www.textstudio.com/" style="display: none">Font generator</a>
+    </div>
 
-  <!-- Ramir's Section End -->
+    <div id="callToAction">
+      <a href="level-select.html" class="mainButtons" id="play">PLAY</a>
+      <a href="achievements.html" class="mainButtons">ACHIEVEMENTS</a>
+      <a href="#" class="mainButtons">SHOP</a>
+    </div>
 
-  <!-- Link to scripts of your own -->
-  <!-- <script type="module" src="./src/main.js"></script> -->
+  </main>
+
 </body>
 
 </html>
