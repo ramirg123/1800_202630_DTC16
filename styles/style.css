@@ -1,11 +1,12 @@
 a.mainButtons {
   display: inline-block;
-  padding: 10px 0px;
+  padding: 12px 0px;
   margin: 0 auto;
-  width: 150px;
+  width: 200px;
   text-align: center;
   color: white;
   text-decoration: none;
+  font-size: 17px;
   font-family:
     Andale Mono,
     monospace;
@@ -29,8 +30,8 @@ a.mainButtons:hover {
 
 /* PLAY only keeps its bigger size and text glow */
 a#play {
-  padding: 10px 20px;
-  font-size: 24px;
+  padding: 18px 20px;
+  font-size: 32px;
   font-weight: bolder;
   margin-bottom: 7px;
   box-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
@@ -44,7 +45,7 @@ a#play:hover {
 #callToAction {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 20 px;
 }
 #profileMenu {
   background-color: purple;
@@ -72,4 +73,3 @@ a#play:hover {
   color: white;
   margin-left: 5px;
 }
-
