@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flag Challenge</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 10px;
+        }
+
+        /* border so white edges of flags still show up on white page */
+        #flag {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            margin: 10px auto;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            min-height: 56px;
+            margin: 10px 0;
+            padding: 14px;
+            font-size: 18px;
+        }
+
+        /* keep hidden buttons hidden */
+        button[hidden] {
+            display: none;
+        }
+    </style>
+  <script type="module" crossorigin src="/assets/flagchallenge-BdF6VJlz.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/authentication-BmUL9ZTw.js">
+</head>
+
+<body>
+    <h1>Flag Challenge</h1>
+    <p id="info"></p>
+    <p>Which country does this flag belong to?</p>
+    <img id="flag" alt="Flag to guess" />
+    <div id="choices"></div>
+    <p id="message"></p>
+    <button id="next" hidden>Next</button>
+
+</body>
+
+</html>

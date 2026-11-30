@@ -29,14 +29,17 @@
     }
 
     @media (max-width: 420px) {
-      #topNav { width: calc(3 * 84px + 2 * 14px); }
+      #topNav {
+        width: calc(3 * 84px + 2 * 14px);
+      }
     }
 
     /* Login button in the navbar: same pill style as the Back button on level select.
        TopNav.css styles every link in the bar as a small icon, so undo that here. */
     #topNav .nav-login-btn {
       display: inline-block;
-      max-width: 160px;          /* long names end in "…" instead of stretching the bar */
+      max-width: 160px;
+      /* long names end in "…" instead of stretching the bar */
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -57,6 +60,7 @@
       text-shadow: 0 0 6px rgba(240, 171, 252, 0.5);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+
     #topNav .nav-login-btn:hover {
       /* hover: slightly lighter, no glow (same as the level tiles) */
       background:
@@ -64,6 +68,7 @@
         linear-gradient(135deg, #e9d5ff, #a855f7, #f0abfc) border-box;
       box-shadow: none;
     }
+
     #topNav .nav-login-btn:focus-visible {
       outline: 2px solid #fff;
       outline-offset: 2px;
@@ -77,6 +82,10 @@
       width: 80%;
       max-width: 600px;
       height: auto;
+    }
+
+    body {
+      overflow: hidden;
     }
   </style>
 </head>
@@ -92,15 +101,15 @@
   <!-- Elika's Section End -->
 
   <!-- Jon's Section Start-->
-<!-- Jon's Section Start-->
-<nav id="topNav">
-  <button type="button" class="navItem" id="profileNav" aria-label="Profile">
-    <i class="bi bi-person-circle"></i>
-  </button>
+  <!-- Jon's Section Start-->
+  <nav id="topNav">
+    <button type="button" class="navItem" id="profileNav" aria-label="Profile">
+      <i class="bi bi-person-circle"></i>
+    </button>
 
-  <a href="login.html" class="nav-login-btn" id="loginNav">Login</a>
-</nav>
-<!-- Jon's Section End -->
+    <a href="login.html" class="nav-login-btn" id="loginNav">Login</a>
+  </nav>
+  <!-- Jon's Section End -->
   <!-- Jon's Section End -->
 
   <!-- Michael's Section Start-->
@@ -113,7 +122,7 @@
   <!-- Ramir's Section Start-->
   <div id="callToAction">
     <a href="level-select.html" class="mainButtons" id="play">PLAY</a>
-    <a href="#" class="mainButtons">ACHIEVEMENTS</a>
+    <a href="achievements.html" class="mainButtons">ACHIEVEMENTS</a>
     <a href="#" class="mainButtons">SHOP</a>
   </div>
 

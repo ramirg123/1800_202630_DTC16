@@ -19,7 +19,6 @@
 
     body {
       background: var(--base);
-      overflow: hidden;
     }
 
     /* Background layer: put your page content in a separate element above it */

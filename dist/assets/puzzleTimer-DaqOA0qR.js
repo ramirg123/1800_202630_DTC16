@@ -1,0 +1,1 @@
+const r=Date.now();function a(n){const t=Math.floor(n/1e3),e=Math.floor(t/60),o=t%60;return e+":"+String(o).padStart(2,"0")}const c=document.getElementById("puzzleTimer");setInterval(function(){c.textContent=a(Date.now()-r)},10);
