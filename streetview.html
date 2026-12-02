@@ -7,7 +7,7 @@
     <title>Street View Test</title>
     <link rel="stylesheet" href="styles/background.css" />
     <style>
-        
+
         body {
             font-family: sans-serif;
             max-width: 900px;
@@ -137,7 +137,10 @@
                 message.textContent += ` Final score: ${score}/${ROUNDS}.`;
                 message.textContent += " Returning to the level...";
                 setTimeout(function () {
-                    window.location.href = "level.html";
+                    // go back to the same level we came from (level=2 etc. is in this page's URL)
+                    const params = new URLSearchParams(window.location.search);
+                    const level = params.get("level") || 1;
+                    window.location.href = "level.html?level=" + level + "&resume=1";
                 }, 3000);
                 return;
             } else {
