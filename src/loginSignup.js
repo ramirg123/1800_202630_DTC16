@@ -61,7 +61,7 @@ function initAuthUI() {
     const signupForm = document.getElementById('signupForm');
     const accountView = document.getElementById('accountView');
     const signOutBtn = document.getElementById('signOutBtn');
-    const redirectUrl = 'main.html';
+    const redirectUrl = 'index.html';
     let submitting = false;   // true while a login/sign up is being sent (it redirects itself)
 
     // --- Helper Functions ---

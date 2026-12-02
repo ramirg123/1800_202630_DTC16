@@ -1,20 +1,14 @@
 
 import { LEVELS } from "./levels.js";
+import { TILE, STAR, OPEN_DOOR, drawRoom } from "./tiles.js";
 
 // ---------- Firestore ----------
 
 import { db } from "./firebaseConfig.js";
-import { doc, getDoc, setDoc, arrayUnion, updateDoc, addDoc, documentId } from "firebase/firestore";
+import { doc, getDoc, setDoc, arrayUnion, updateDoc } from "firebase/firestore";
 import { onAuthReady } from "./authentication.js";
-import { timestampAdd } from "firebase/firestore/pipelines";
 
 let sprite
-
-const STAR = 5;
-const OPEN_DOOR = 6;
-
-const starImage = new Image();
-starImage.src = "images/star.png"
 
 let collected = [];
 let starsCollected = 0;
@@ -80,7 +74,6 @@ onAuthReady(async function (user) {
 
 // ---------- Level ----------
 
-const TILE = 24;
 const params = new URLSearchParams(window.location.search);
 const levelNumber = params.get("level");
 const resuming = params.get("resume") == "1";
@@ -95,12 +88,10 @@ const room = level.room;
 
 let totalStars = 0;
 for (let row = 0; row < room.length; row++) {
-    for (let col = 0; col < room.length; col++) {
+    for (let col = 0; col < room[row].length; col++) {
         if (room[row][col] == STAR) totalStars++;
     }
 }
-
-const STAR_FIELD = "level" + levelNumber + "Stars";
 
 // ---------- Game Start ----------
 
@@ -137,59 +128,6 @@ const gameArea = {
 
     clear: function () {
         this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    }
-}
-
-// ---------- Tiles ----------
-
-// Checkerboard floor in the site's dark purples (same family as the blob background)
-const FLOOR_LIGHT = "#9b74c8";
-const FLOOR_DARK = "#633f7d";
-
-// Walls: one plain colour, pure black
-const WALL_COLOUR = "#19161e";
-
-function drawRoom() {
-    let ctx = gameArea.context;
-    for (let row = 0; row < room.length; row++) {
-        for (let col = 0; col < room[row].length; col++) {
-            let x = col * TILE;
-            let y = row * TILE;
-
-            // ---------- Floor (chess board) ----------
-            if (room[row][col] != 1) {
-                ctx.fillStyle = (row + col) % 2 == 0 ? FLOOR_LIGHT : FLOOR_DARK;
-                ctx.fillRect(x, y, TILE, TILE);
-            }
-
-            // ---------- Walls ----------
-            if (room[row][col] == 1) {
-                ctx.fillStyle = WALL_COLOUR;
-                ctx.fillRect(x, y, TILE, TILE);
-
-                // ---------- Stars ----------
-            } else if (room[row][col] == 5) {
-                ctx.drawImage(starImage, x + 4, y + 4, TILE - 8, TILE - 8)
-
-                // ---------- Closed Doors ----------
-            } else if (room[row][col] == OPEN_DOOR) {
-                ctx.fillStyle = "#5c3a1e";
-                ctx.fillRect(x, y, TILE, TILE);
-                ctx.fillStyle = "#0c000b";
-                ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 4);
-
-                // ---------- Open Doors ----------
-            } else if (room[row][col] >= 2) {
-                ctx.fillStyle = "#5c3a1e";
-                ctx.fillRect(x, y, TILE, TILE);
-                ctx.fillStyle = "#8b5a2b";
-                ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 4);
-                ctx.fillStyle = "#6b4423";
-                ctx.fillRect(x + TILE / 2 - 1, y + 4, 2, TILE - 4);
-                ctx.fillStyle = "#f2c230";
-                ctx.fillRect(x + TILE - 12, y + TILE / 2, 4, 4);
-            }
-        }
     }
 }
 
@@ -277,7 +215,7 @@ function component(width, height, colour, x, y, type) {
 
 function updateGameArea() {
     gameArea.clear();
-    drawRoom();
+    drawRoom(gameArea.context, room);
     sprite.speedX = 0;
     sprite.speedY = 0;
     if (gameArea.keys[37] || gameArea.keys[65]) { sprite.speedX = -4; }
