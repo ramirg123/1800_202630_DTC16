@@ -293,6 +293,25 @@ body {
   text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6);
 }
 
+.drag-hint {
+    width: 90px;
+    height: 36px;
+    margin: 8px auto 0;
+    position: relative;
+}
+
+.touch-dot {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    border: 2px solid #ffffff;
+    animation: drag 1.8s ease-in-out infinite;
+}
+
 /* ---------- Phones: match the smaller level tiles ---------- */
 
 @media (max-width: 420px) {
@@ -307,4 +326,14 @@ body {
   .step p {
     font-size: 14px;
   }
+}
+
+@keyframes drag {
+    0%, 15%   { transform: translateX(0);    opacity: 1; }
+    70%       { transform: translateX(56px); opacity: 1; }
+    100%      { transform: translateX(56px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .touch-dot { animation: none; }
 }
