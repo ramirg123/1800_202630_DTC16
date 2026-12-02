@@ -60,7 +60,7 @@ export const LEVELS = {
             [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
         ],
         start: { x: 100, y: 400 },
-        doors: { 2: "wordgame.html", 3: "groupgame.html", 4: "streetview.html" }
+        doors: { 2: "geotest.html", 3: "flagchallenge.html", 4: "streetview.html"}
     },
 
     3: {
@@ -92,7 +92,7 @@ export const LEVELS = {
             [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
         ],
         start: { x: 100, y: 400 },
-        doors: {}
+        doors: { 2: "wordgame.html", 3: "groupgame.html"}
     },
 
     4: {

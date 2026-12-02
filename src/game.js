@@ -143,11 +143,11 @@ const gameArea = {
 // ---------- Tiles ----------
 
 // Checkerboard floor in the site's dark purples (same family as the blob background)
-const FLOOR_LIGHT = "#9b74c8";
-const FLOOR_DARK = "#633f7d";
+const FLOOR_LIGHT = "#32124b";
+const FLOOR_DARK = "#1c0828";
 
 // Walls: one plain colour, pure black
-const WALL_COLOUR = "#19161e";
+const WALL_COLOUR = "#000000";
 
 function drawRoom() {
     let ctx = gameArea.context;
@@ -195,9 +195,7 @@ function drawRoom() {
 
 // ---------- Movement ----------
 
-const DEAD_ZONE = 15; // how far (in pixels) you can drag before the sprite starts moving
-const MAX_RADIUS = 40; // how far anchor will trail behind your finger
-
+const DEAD_ZONE = 50; // how far (in pixels) you can drag before the sprite starts moving
 let touchStartX = 0;
 let touchStartY = 0;
 
@@ -215,19 +213,8 @@ gameArea.canvas.addEventListener('touchstart', function (e) {
 }, { passive: false });
 
 gameArea.canvas.addEventListener('touchmove', function (e) {
-    e.preventDefault();
     let dx = e.touches[0].clientX - touchStartX;
     let dy = e.touches[0].clientY - touchStartY;
-
-    let distance = Math.sqrt(dx * dx + dy * dy);
-    if (distance > MAX_RADIUS) {
-        // pull the anchor along so it stays MAX_RADIUS behind the finger
-        touchStartX = e.touches[0].clientX - dx / distance * MAX_RADIUS;
-        touchStartY = e.touches[0].clientY - dy / distance * MAX_RADIUS;
-        dx = dx / distance * MAX_RADIUS;
-        dy = dy / distance * MAX_RADIUS;
-    }
-
     setTouchKeys(dx, dy);
 }, { passive: false });
 
@@ -294,8 +281,7 @@ function updateGameArea() {
 
     sprite.update();
 
-    // document.getElementById("timer").setHTML(formatTime(Date.now() - runStartedAt)) // setHTML does not work on mobile browsers
-    document.getElementById("timer").textContent = formatTime(Date.now() - runStartedAt); // this will work on all browsers
+    document.getElementById("timer").setHTML(formatTime(Date.now() - runStartedAt))
 
     let door = underDoor(sprite);
     let page = level.doors[door];
