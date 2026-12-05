@@ -2,7 +2,7 @@
 import { LEVELS } from "./levels.js";
 import { TILE, STAR, OPEN_DOOR, drawRoom } from "./tiles.js";
 
-// ---------- Firestore ----------
+// ---------- Firebase ----------
 
 import { db } from "./firebaseConfig.js";
 import { doc, getDoc, setDoc, arrayUnion, updateDoc } from "firebase/firestore";
@@ -135,7 +135,7 @@ const gameArea = {
     }
 }
 
-// ---------- Movement ----------
+// ---------- Touch Movement ----------
 
 const DEAD_ZONE = 15; // how far (in pixels) you can drag before the sprite starts moving
 const MAX_RADIUS = 40; // how far anchor will trail behind your finger

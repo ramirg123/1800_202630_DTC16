@@ -97,15 +97,16 @@
             color: white;
         }
     </style>
-  <script type="module" crossorigin src="/assets/wordgame-CsZM6ecO.js"></script>
+  <script type="module" crossorigin src="/assets/wordgame-DTC6dDFe.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/assets/authentication-DqEb0ay1.js">
+  <link rel="modulepreload" crossorigin href="/assets/authentication-C6LgyWUl.js">
   <link rel="modulepreload" crossorigin href="/assets/puzzleTimer-DaqOA0qR.js">
   <link rel="stylesheet" crossorigin href="/assets/background-BmCjgajr.css">
 </head>
 
 <body>
-    <h1>4-Letter Word Game</h1>
+    <h1>Wordy</h1>
+    <p>Green: right letter, right spot. Yellow: right letter, wrong spot. Grey: not in the word.</p>
     <span id="puzzleTimer" class="mx-10 my-auto">0:00</span>
     <div id="board"></div>
 
@@ -114,8 +115,6 @@
     <div id="keyboard"></div>
     <p id="message"></p>
     <button id="again" hidden>Play again</button>
-
-    <h2 id="score">Wins: 0 / Played: 0</h2>
 
     <div class="bg" aria-hidden="true">
         <div class="blob one"></div>
