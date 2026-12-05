@@ -19,6 +19,9 @@ let lastSave = Promise.resolve();
 let endTime = 0;
 let runStartedAt = 0;
 
+let lastFrame = performance.now();
+const SPEED = 200;   // pixels per second (same as the old 4px every 20ms)
+
 onAuthReady(async function (user) {
     if (!user) {
         window.location.href = "login.html";
@@ -114,6 +117,7 @@ const gameArea = {
         this.canvas.height = 600;
         this.context = this.canvas.getContext("2d");
         document.getElementById("game-container").appendChild(this.canvas);
+        lastFrame = performance.now();
         this.interval = setInterval(updateGameArea, 20);
         // Movement
         window.addEventListener('keydown', function (e) {
@@ -179,12 +183,7 @@ gameArea.canvas.addEventListener("touchcancel", function () {
 
 // ---------- Sprite ----------
 
-function component(width, height, colour, x, y, type) {
-    this.type = type;
-    if (type == "image") {
-        this.image = new Image();
-        this.image.src = colour;
-    }
+function component(width, height, colour, x, y) {
     this.width = width;
     this.height = height;
     this.speedX = 0;
@@ -194,13 +193,11 @@ function component(width, height, colour, x, y, type) {
 
     this.update = function () {
         let ctx = gameArea.context;
-        if (this.type == "image") {
-            ctx.drawImage(this.image, this.x, this.y, this.width, this.height);
-        } else if (this.character) {
-            drawCharacter(ctx, this.character, this.x - 2, this.y - 4, 20);
+        if (this.character) {
+            drawCharacter(ctx, this.character, Math.round(this.x) - 2, Math.round(this.y) - 4, 20);
         } else {
             ctx.fillStyle = colour;
-            ctx.fillRect(this.x, this.y, this.width, this.height);
+            ctx.fillRect(Math.round(this.x), Math.round(this.y), this.width, this.height);
         }
     }
 
@@ -214,14 +211,17 @@ function component(width, height, colour, x, y, type) {
 }
 
 function updateGameArea() {
+    let now = performance.now();
+    let dt = Math.min((now - lastFrame) / 1000, 0.1);
+    lastFrame = now;
     gameArea.clear();
     drawRoom(gameArea.context, room);
     sprite.speedX = 0;
     sprite.speedY = 0;
-    if (gameArea.keys[37] || gameArea.keys[65]) { sprite.speedX = -4; }
-    if (gameArea.keys[39] || gameArea.keys[68]) { sprite.speedX = 4; }
-    if (gameArea.keys[38] || gameArea.keys[87]) { sprite.speedY = -4; }
-    if (gameArea.keys[40] || gameArea.keys[83]) { sprite.speedY = 4; }
+    if (gameArea.keys[37] || gameArea.keys[65]) { sprite.speedX = -SPEED * dt; }
+    if (gameArea.keys[39] || gameArea.keys[68]) { sprite.speedX =  SPEED * dt; }
+    if (gameArea.keys[38] || gameArea.keys[87]) { sprite.speedY = -SPEED * dt; }
+    if (gameArea.keys[40] || gameArea.keys[83]) { sprite.speedY =  SPEED * dt; }
 
     let prevX = sprite.x;
     let prevY = sprite.y;
@@ -390,6 +390,7 @@ function openCharSelect() {
 function closeCharSelect() {
     if (charSelect.hidden) return;
     charSelect.hidden = true;
+    lastFrame = performance.now();
     gameArea.interval = setInterval(updateGameArea, 20); // resume
 }
 

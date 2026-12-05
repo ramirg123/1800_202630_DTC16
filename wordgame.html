@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>4-Letter Word Game</title>
+    <title>Wordy</title>
     <link rel="stylesheet" href="styles/background.css" />
+    <link rel="stylesheet" href="styles/exitButton.css" />
     <style>
         body {
             font-family: sans-serif;
@@ -97,13 +98,25 @@
             background: #787c7e;
             color: white;
         }
+
+        .timer {
+            padding: 4px;
+            margin-left: 12px;
+        }
+        
     </style>
 </head>
 
 <body>
+    <div class="puzzle-top-bar">
+        <a href="level-select.html" class="exit-btn" aria-label="Exit back to the level">
+            <span class="arrow">←</span> Exit
+        </a>
+        <span id="puzzleTimer" class="timer">0:00</span>
+    </div>
+
     <h1>Wordy</h1>
     <p>Green: right letter, right spot. Yellow: right letter, wrong spot. Grey: not in the word.</p>
-    <span id="puzzleTimer" class="mx-10 my-auto">0:00</span>
     <div id="board"></div>
 
     <input id="guess" maxlength="4" autocomplete="off" />
@@ -263,7 +276,6 @@
             message.textContent = won
                 ? `You got it in ${guessCount}!`
                 : `Out of guesses. The word was ${answer.toUpperCase()}.`;
-            document.getElementById("score").textContent = `Wins: ${wins} / Played: ${played}`;
             input.disabled = true;
 
             if (door) {
@@ -293,6 +305,7 @@
 
     </script>
     <script type="module" src="/src/puzzleTimer.js"></script>
+    <script type="module" src="/src/exitButton.js"></script>
 </body>
 
 </html>

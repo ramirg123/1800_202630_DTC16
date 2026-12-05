@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Flag Challenge</title>
     <link rel="stylesheet" href="styles/background.css" />
+    <link rel="stylesheet" href="styles/exitButton.css" />
     <style>
         /* page layout with centred column, white text on purple background and can scroll on small screens */
         body {
@@ -45,10 +46,26 @@
         p {
             margin: 10px 0;
         }
+
+        .timer {
+            padding: 4px;
+            margin-left: 12px;
+        }
     </style>
+
+    <script type="module" src="/src/exitButton.js"></script>
+    <script type="module" src="/src/puzzleTimer.js"></script>
+
 </head>
 
 <body>
+    <div class="puzzle-top-bar">
+        <a href="level-select.html" class="exit-btn" aria-label="Exit back to the level">
+            <span class="arrow">←</span> Exit
+        </a>
+        <span id="puzzleTimer" class="timer">0:00</span>
+    </div>
+
     <h1>Flag Challenge</h1>
     <p id="info"></p>
     <p>Which country does this flag belong to?</p>

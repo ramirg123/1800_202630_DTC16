@@ -7,13 +7,24 @@
     <title>Street View Test</title>
     <link rel="stylesheet" href="styles/background.css" />
     <style>
-
         body {
             font-family: sans-serif;
             max-width: 900px;
             margin: 20px auto;
             padding: 0 10px;
             color: white;
+        }
+
+        h1 {
+            margin: 16px 0 8px;
+        }
+
+        #info {
+            margin-bottom: 12px;
+        }
+
+        #choices {
+            margin-top: 8px;
         }
 
         #pano {
@@ -26,6 +37,7 @@
             padding: 8px 12px;
             margin: 4px;
         }
+
         .timer {
             padding: 4px;
             margin-left: 12px;
@@ -36,11 +48,11 @@
 
 <body>
     <div class="puzzle-top-bar">
-  <a href="level-select.html" class="exit-btn" aria-label="Exit to level select">
-    <span class="arrow">←</span> Exit
-  </a>
-  <span id="puzzleTimer" class="timer">0:00</span>
-</div>
+        <a href="level-select.html" class="exit-btn" aria-label="Exit to level select">
+            <span class="arrow">←</span> Exit
+        </a>
+        <span id="puzzleTimer" class="timer">0:00</span>
+    </div>
     <h1>Guess the continent</h1>
     <p id="info">Loading…</p>
     <div id="pano"></div>
