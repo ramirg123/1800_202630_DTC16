@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Flag Challenge</title>
+    <title>Flag Challenge</title>
     <style>
         /* page layout with centred column, white text on purple background and can scroll on small screens */
         body {
@@ -44,14 +44,31 @@
         p {
             margin: 10px 0;
         }
+
+        .timer {
+            padding: 4px;
+            margin-left: 12px;
+        }
     </style>
-  <script type="module" crossorigin src="/assets/flagchallenge-D3FWkOra.js"></script>
+
+
+  <script type="module" crossorigin src="/assets/flagchallenge-DszjXU2E.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/puzzleTimer-BmlIb_2A.js">
+  <link rel="modulepreload" crossorigin href="/assets/exitButton-CjGK-aUd.js">
   <link rel="modulepreload" crossorigin href="/assets/authentication-C6LgyWUl.js">
+  <link rel="stylesheet" crossorigin href="/assets/puzzleTimer-DrkJcFcx.css">
   <link rel="stylesheet" crossorigin href="/assets/background-BmCjgajr.css">
 </head>
 
 <body>
+    <div class="puzzle-top-bar">
+        <a href="level-select.html" class="exit-btn" aria-label="Exit back to the level">
+            <span class="arrow">←</span> Exit
+        </a>
+        <span id="puzzleTimer" class="timer">0:00</span>
+    </div>
+
     <h1>Flag Challenge</h1>
     <p id="info"></p>
     <p>Which country does this flag belong to?</p>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,9 +22,16 @@
       --blob-4: #3b2769;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html, body { height: 100%; }
+    html,
+    body {
+      height: 100%;
+    }
 
     body {
       min-height: 100vh;
@@ -85,9 +93,23 @@
       animation: drift-a 31s ease-in-out infinite alternate-reverse;
     }
 
-    @keyframes drift-a { to { transform: translate(18vw, 14vh) scale(1.15); } }
-    @keyframes drift-b { to { transform: translate(-20vw, 18vh) scale(0.9); } }
-    @keyframes drift-c { to { transform: translate(16vw, -16vh) scale(1.2); } }
+    @keyframes drift-a {
+      to {
+        transform: translate(18vw, 14vh) scale(1.15);
+      }
+    }
+
+    @keyframes drift-b {
+      to {
+        transform: translate(-20vw, 18vh) scale(0.9);
+      }
+    }
+
+    @keyframes drift-c {
+      to {
+        transform: translate(16vw, -16vh) scale(1.2);
+      }
+    }
 
     /* Fine grain to stop the gradients from banding */
     .bg::after {
@@ -100,7 +122,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .blob { animation: none; }
+      .blob {
+        animation: none;
+      }
     }
 
     /* ---------- Page content ---------- */
@@ -135,6 +159,7 @@
       text-shadow: 0 0 6px rgba(240, 171, 252, 0.5);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+
     .back-btn:hover {
       /* hover: slightly lighter, no glow (same as the level tiles) */
       background:
@@ -142,6 +167,7 @@
         linear-gradient(135deg, #e9d5ff, #a855f7, #f0abfc) border-box;
       box-shadow: none;
     }
+
     /* Navbar is exactly as wide as the row of level tiles (3 tiles + 2 gaps) */
     #topNav {
       width: calc(3 * 110px + 2 * 20px);
@@ -158,8 +184,14 @@
         linear-gradient(rebeccapurple, rebeccapurple) padding-box,
         linear-gradient(135deg, #e9d5ff, #a855f7, #f0abfc) border-box;
     }
-    .back-btn .arrow { transition: transform 0.2s ease; }
-    .back-btn:hover .arrow { transform: translateX(-3px); }
+
+    .back-btn .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .back-btn:hover .arrow {
+      transform: translateX(-3px);
+    }
 
 
 
@@ -189,19 +221,37 @@
       box-shadow: 0 6px 0 #3b1a5e;
       transition: transform 0.08s, box-shadow 0.08s;
     }
-    .level-btn:hover { background: #7d44bd; }
-    .level-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #3b1a5e; }
-    .level-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    .level-btn:hover {
+      background: #7d44bd;
+    }
+
+    .level-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #3b1a5e;
+    }
+
+    .level-btn:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
 
     .level-btn.locked {
       position: relative;
       background: #3a1d55;
-      color: rgba(255, 255, 255, 0.35);   /* faded level number */
+      color: rgba(255, 255, 255, 0.35);
+      /* faded level number */
       cursor: not-allowed;
       box-shadow: 0 6px 0 #24103a;
     }
-    .level-btn.locked:hover { background: #3a1d55; }
-    .level-btn.locked:active { transform: none; }
+
+    .level-btn.locked:hover {
+      background: #3a1d55;
+    }
+
+    .level-btn.locked:active {
+      transform: none;
+    }
 
     /* Plain white lock in the top-right corner of locked tiles */
     .lock-icon {
@@ -212,14 +262,35 @@
       height: 22px;
     }
 
+    .completed {
+      background: #f2c230;
+      color: #19161e;
+    }
+
     @media (max-width: 420px) {
-      .level-grid { grid-template-columns: repeat(3, 84px); gap: 14px; }
-      #topNav { width: calc(3 * 84px + 2 * 14px); }
-      .level-btn { height: 84px; font-size: 30px; }
-      .lock-icon { top: 7px; right: 7px; width: 17px; height: 17px; }
+      .level-grid {
+        grid-template-columns: repeat(3, 84px);
+        gap: 14px;
+      }
+
+      #topNav {
+        width: calc(3 * 84px + 2 * 14px);
+      }
+
+      .level-btn {
+        height: 84px;
+        font-size: 30px;
+      }
+
+      .lock-icon {
+        top: 7px;
+        right: 7px;
+        width: 17px;
+        height: 17px;
+      }
     }
   </style>
-  <script type="module" crossorigin src="/assets/levelSelect-DFlI2lp4.js"></script>
+  <script type="module" crossorigin src="/assets/levelSelect-Cep8lFYW.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/index-BoS4qg8u.js">
   <link rel="modulepreload" crossorigin href="/assets/authentication-C6LgyWUl.js">
@@ -227,6 +298,7 @@
   <link rel="modulepreload" crossorigin href="/assets/levels-DyZt1Qid.js">
   <link rel="stylesheet" crossorigin href="/assets/TopNav-D_4fjvw-.css">
 </head>
+
 <body>
   <!-- Animated background layer (sits behind everything) -->
   <div class="bg" aria-hidden="true">
@@ -250,4 +322,5 @@
   <div class="level-grid" id="level-grid"></div>
 
 </body>
+
 </html>

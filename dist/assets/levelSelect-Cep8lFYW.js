@@ -1,0 +1,6 @@
+import"./modulepreload-polyfill-B5Qt9EMX.js";/* empty css               */import"./index-BoS4qg8u.js";import"./profileIcon-ChfVX9KI.js";import{L as a}from"./levels-DyZt1Qid.js";import{o as n,g as c,c as r,d}from"./authentication-C6LgyWUl.js";n(async function(e){if(!e)return;(await c(r(d,"users",e.uid,"levels"))).forEach(function(s){const l=document.querySelector('[data-level="'+s.id+'"]');l&&l.classList.add("completed")})});let o=null;const f=new Promise(function(e){n(function(t){o=t,e()})}),u=4,i=Object.keys(a).length;let m=i;const h=`
+      <svg class="lock-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#fff"
+              stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#fff"/>
+      </svg>`,p=document.getElementById("level-grid");for(let e=1;e<=u;e++){const t=document.createElement("button");t.className="level-btn",e<=i&&e<=m?(t.dataset.level=e,t.textContent=e,t.setAttribute("aria-label","Play level "+e),t.addEventListener("click",async()=>{await f,o?window.location.href="level.html?level="+e:window.location.href="login.html"})):(t.innerHTML=e+h,t.classList.add("locked"),t.disabled=!0,t.setAttribute("aria-label","Level "+e+" is locked")),p.appendChild(t)}

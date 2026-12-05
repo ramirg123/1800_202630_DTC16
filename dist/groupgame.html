@@ -78,25 +78,30 @@
         #message {
             min-height: 1.2em;
         }
+
+        .timer {
+            padding: 4px;
+            margin-left: 12px;
+        }
     </style>
-  <script type="module" crossorigin src="/assets/groupgame-8QaUO_wh.js"></script>
+  <script type="module" crossorigin src="/assets/groupgame-DVPADRkx.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/puzzleTimer-BmlIb_2A.js">
   <link rel="modulepreload" crossorigin href="/assets/authentication-C6LgyWUl.js">
-  <link rel="modulepreload" crossorigin href="/assets/puzzleTimer-DaqOA0qR.js">
+  <link rel="modulepreload" crossorigin href="/assets/exitButton-CjGK-aUd.js">
+  <link rel="stylesheet" crossorigin href="/assets/puzzleTimer-DrkJcFcx.css">
   <link rel="stylesheet" crossorigin href="/assets/background-BmCjgajr.css">
-  <link rel="stylesheet" crossorigin href="/assets/exitButton-DrkJcFcx.css">
 </head>
 
 <body>
     <div class="puzzle-top-bar">
-    <a href="level-select.html" class="exit-btn" aria-label="Exit to level select">
-        <span class="arrow">←</span> Exit
-    </a>
-</div>
+        <a href="level-select.html" class="exit-btn" aria-label="Exit back to the level">
+            <span class="arrow">←</span> Exit
+        </a>
+        <span id="puzzleTimer" class="timer">0:00</span>
+    </div>
     <h1>Four by Four</h1>
-    <p>Find four groups of four!</p>
-
-    <span id="puzzleTimer" class="timer">0:00</span>
+    <p>Each of the 16 words below belongs to one of 4 hidden categories. Find the 4 words that go together and submit them as a group.</p>
 
     <div id="solved"></div>
     <div id="board"></div>
@@ -113,7 +118,7 @@
         <div class="blob three"></div>
         <div class="blob four"></div>
     </div>
-
+
 </body>
 
 </html>
